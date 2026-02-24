@@ -259,8 +259,12 @@
     langSelect.value = currentLang;
     
     langSelect.addEventListener('change', () => {
-        currentLang = langSelect.value;
-        localStorage.setItem('chemLang', currentLang);
+        // Redirect to correct language page
+        if (langSelect.value === 'de') {
+            window.location.href = '/de.html';
+        } else {
+            window.location.href = '/';
+        }
         // Refresh display if results are showing
         if (currentGroupIndices.length > 0) {
             showResultsForGroup(currentGroupIndices);
