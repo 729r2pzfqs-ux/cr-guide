@@ -278,8 +278,8 @@ function highlightMatch(text, query) {
 }
 
 function showDefaultChemical() {
-    // Show Acetone as default
-    const acetoneKey = 'acetone';
+    // Show Acetone as default (key is German 'aceton')
+    const acetoneKey = 'aceton';
     const indices = chemicalGroups[acetoneKey];
     if (indices?.length > 0) {
         showResultsForGroup(indices);
