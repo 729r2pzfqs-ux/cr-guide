@@ -280,6 +280,8 @@ function setupEventListeners() {
             window.location.href = 'index.html';
         } else if (langSelect.value === 'es') {
             window.location.href = 'es.html';
+        } else if (langSelect.value === 'fr') {
+            window.location.href = 'fr.html';
         }
     });
 
