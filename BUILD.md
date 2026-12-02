@@ -16,6 +16,7 @@ layer. Do not edit ratings, titles or descriptions in the HTML by hand.
 | `data/chemical_classes.json` | Chemical class of each chemical, assigned by hand. Read through `class_stats.py`. |
 | `data/rating_overrides.json` | Corrected and disputed values, each with a reason and references. |
 | `data/meta_descriptions.json` | Descriptions of hand-maintained pages, 120-160 characters. Read by `apply_meta_descriptions.py`. |
+| `affiliate_products.py` | Amazon "Recommended Safety Equipment" block on English chemical and pair pages: products, ASINs, tag, disclosure. Swap an ASIN here and rebuild. |
 | `data/chemicals_burkle_full.json` | OUTPUT for the in-browser tools. Written by `export_frontend_data.py`. |
 
 ## Build, in this order

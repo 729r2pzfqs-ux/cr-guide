@@ -33,6 +33,7 @@ import os
 import sys
 from collections import OrderedDict
 
+import affiliate_products
 import analytics_head
 import diagrams
 import editorial_content
@@ -350,7 +351,8 @@ def head(lang, title, desc, canonical, robots, alternates, jsonld):
         'lang': 'zh-Hans' if lang == 'zh' else lang, 'title': esc(title), 'desc': esc(desc),
         'analytics': analytics_head.block(indent='    '),
         'robots': ('    %s\n' % robots) if robots else '', 'canonical': canonical, 'alt': alt,
-        'style': STYLE.replace('\n', '\n    '), 'ld': ld, 'site': SITE,
+        'style': (STYLE.replace('</style>', affiliate_products.CSS + '\n</style>') if lang == 'en'
+                  else STYLE).replace('\n', '\n    '), 'ld': ld, 'site': SITE,
     }
 
 
@@ -860,6 +862,9 @@ def chemical_page(lang, slug, page, chem, chrome, similar, pages):
     out.append(corrections(lang, chem))
     if faq_html:
         out.append(faq_html)
+    if lang == 'en':
+        out.append(affiliate_products.section(
+            name, slug, pv['ratings'].get('HDPE', {}).get('w20')))
     out.append('<section class="cr-card"><h2>%s</h2><p>%s</p><p>%s</p></section>' % (
         esc(t('about_h', lang)), esc(t('about_p1', lang)), esc(t('about_p2', lang))))
     sim = similar.get(slug, [])
@@ -989,6 +994,10 @@ def pair_page(lang, slug, page, chem, mat, chrome):
     if note:
         out.append('<section class="cr-card"><h2>%s</h2><p>%s</p></section>' % (
             esc(t('material_note_h', lang, mat=mname)), esc(note)))
+    if lang == 'en':
+        out.append(affiliate_products.section(
+            name, slug, pv['ratings'].get('HDPE', {}).get('w20') if mat == 'HDPE' else None,
+            compact=True))
     out.append('<section class="cr-card"><h2>%s</h2>%s</section>' % (esc(t('legend_h', lang)), legend(lang)))
     out.append('<section class="cr-card"><div class="cr-links"><a href="%s">%s</a><a href="%s">%s</a></div></section>' % (
         chem_url(lang, slug), esc(t('see_chemical', lang, chem=name)),
