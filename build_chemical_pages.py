@@ -249,8 +249,10 @@ def no_value(lang):
         esc(t('g_none', lang)), esc(t('g_none', lang)))
 
 
-def rating_cells(r, lang):
+def rating_cells(r, lang, link=None):
     """The 20 °C and 50 °C cells of one rating, plus the remark cell.
+
+    With `link`, the first badge links to the pair page.
 
     Every row has the same two rating cells, so badges line up in two columns
     whatever the row holds. A value the source gives without a temperature
@@ -264,6 +266,8 @@ def rating_cells(r, lang):
     else:
         first = grade_span(r['c20'], r['w20'], r.get('est')) if r['c20'] else no_value(lang)
         second = grade_span(r['c50'], r['w50'], r.get('est')) if r['c50'] else no_value(lang)
+    if link:
+        first = '<a href="%s">%s</a>' % (link, first)
     return '<td class="c">%s</td><td class="c">%s</td>%s' % (first, second, remark)
 
 
@@ -583,7 +587,7 @@ def matrix(lang, slug, name, chem):
         esc(t('material', lang)), head_cells, body, est_footnote(lang, [r for v in variants for r in v['ratings'].values()]))
 
 
-def variant_table(lang, slug, name, chem, v, index, first):
+def variant_table(lang, slug, name, chem, v, index, first, linked=None):
     body = ''
     missing = []
     for fam in rd.FAMILIES:
@@ -595,9 +599,18 @@ def variant_table(lang, slug, name, chem, v, index, first):
                 # a material the source does not rate is named under the table
                 missing.append('<a href="%s">%s</a>' % (material_url(lang, m), esc(material_name(m, lang))))
                 continue
+            # The first table that rates a material links its badge to the
+            # indexable pair page: pairs rated C or D appear in no "at a glance"
+            # list, and without this link some had no internal link at all
+            # (Ahrefs orphan pages).
+            link = None
+            if linked is not None and m not in linked and lang in INDEXED_LANGS \
+                    and not is_thin_pair(chem, m):
+                link = pair_url(lang, slug, m)
+                linked.add(m)
             rows += '<tr><th scope="row"><a href="%s">%s</a></th>%s</tr>' % (
                 material_url(lang, m), esc(material_name(m, lang)),
-                rating_cells(v['ratings'].get(m), lang))
+                rating_cells(v['ratings'].get(m), lang, link))
         if rows:
             body += '<tr class="fam"><th colspan="4" scope="colgroup">%s</th></tr>%s' % (
                 esc(t('fam_' + fam, lang)), rows)
@@ -856,8 +869,9 @@ def chemical_page(lang, slug, page, chem, chrome, similar, pages):
     out.append(facts(lang, chem, name))
     if len(chem['variants']) > 1:
         out.append(matrix(lang, slug, name, chem))
+    linked = set()
     for i, v in enumerate(chem['variants']):
-        out.append(variant_table(lang, slug, name, chem, v, i + 1, i == 0))
+        out.append(variant_table(lang, slug, name, chem, v, i + 1, i == 0, linked))
     out.append('<section class="cr-card"><h2>%s</h2>%s</section>' % (esc(t('legend_h', lang)), legend(lang)))
     out.append(corrections(lang, chem))
     if faq_html:

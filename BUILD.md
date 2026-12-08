@@ -33,6 +33,7 @@ python3 build_chart_tables.py       # static rows and group figures in chart pag
 python3 build_compare_pages.py      # comparison pages (en, de, es) and the compare index
 python3 build_tool_pages.py         # viscosity, storage, index pages, silicone notice
 python3 fix_page_quality.py         # badge colours and structured data on patched pages
+python3 fix_social_tags.py          # og:type/og:url and X card tags where missing
 python3 fix_internal_links.py       # run twice if it reports changes
 python3 noindex_french.py           # keeps French out of the index, see below
 python3 build_sitemap.py            # always last
