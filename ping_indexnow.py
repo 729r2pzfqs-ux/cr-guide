@@ -20,7 +20,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITEMAP = os.path.join(ROOT, 'sitemap.xml')
 HOST = 'chemicalresistance.org'
-KEY = '57631e97151c4808b331f2bfec082149'
+KEY = '99cbe005cce3402292f9ce014ced87e9'
 ENDPOINT = 'https://api.indexnow.org/indexnow'
 BATCH_SIZE = 10000
 
