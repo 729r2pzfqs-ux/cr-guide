@@ -1,6 +1,6 @@
 # Pings IndexNow (Bing, Yandex, Seznam, Naver, Yep) with the pages a push to
 # main changed, once GitHub Pages has deployed them. Script: .github/indexnow.py.
-# Key file: 57631e97151c4808b331f2bfec082149.txt (served at https://chemicalresistance.org/57631e97151c4808b331f2bfec082149.txt).
+# Key file: 99cbe005cce3402292f9ce014ced87e9.txt (served at https://chemicalresistance.org/99cbe005cce3402292f9ce014ced87e9.txt).
 # Run it by hand with "all" ticked to submit every URL in the sitemap.
 name: IndexNow
 
@@ -32,7 +32,7 @@ concurrency:
 
 env:
   HOST: chemicalresistance.org
-  KEY: 57631e97151c4808b331f2bfec082149
+  KEY: 99cbe005cce3402292f9ce014ced87e9
   ROOT: .
 
 jobs:
