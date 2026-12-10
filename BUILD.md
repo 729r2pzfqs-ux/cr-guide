@@ -37,7 +37,7 @@ python3 fix_social_tags.py          # og:type/og:url and X card tags where missi
 python3 fix_internal_links.py       # run twice if it reports changes
 python3 noindex_french.py           # keeps French out of the index, see below
 python3 build_sitemap.py            # always last
-python3 ping_indexnow.py            # optional: notify search engines of changes
+python3 ping_indexnow.py            # optional: .github/workflows/indexnow.yml pings changed pages after each push
 ```
 
 Every script takes `--check` and is idempotent. `fix_cross_language.py`,
