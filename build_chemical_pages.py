@@ -699,9 +699,9 @@ FAQ_STRINGS = {
         'es': '¿Es {mat} seguro para {chem}?',
     },
     'a_best_mat': {
-        'en': '{mat} is rated {grade} for {chem} at 20 °C{extra}. A rating of A means resistant, B means limited resistance, C means partly resistant, and D means not resistant.',
-        'de': '{mat} wird für {chem} bei 20 °C mit {grade} bewertet{extra}. A bedeutet beständig, B eingeschränkt beständig, C teilweise beständig und D nicht beständig.',
-        'es': '{mat} tiene clasificación {grade} para {chem} a 20 °C{extra}. A significa resistente, B resistencia limitada, C parcialmente resistente y D no resistente.',
+        'en': '{mat} is rated {grade} for {chem} at 20 °C{extra}. A means very good resistance, B good resistance, C limited resistance and D not resistant.',
+        'de': '{mat} wird für {chem} bei 20 °C mit {grade} bewertet{extra}. A bedeutet sehr gut beständig, B gut beständig, C eingeschränkt beständig und D nicht beständig.',
+        'es': '{mat} tiene clasificación {grade} para {chem} a 20 °C{extra}. A significa resistencia muy buena, B buena resistencia, C resistencia limitada y D no resistente.',
     },
     'q_conc': {
         'en': 'Does concentration affect chemical resistance to {chem}?',

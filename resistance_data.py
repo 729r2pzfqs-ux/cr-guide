@@ -91,6 +91,19 @@ NAME_EN_FIXES = {
     'Hexan, n-': 'n-Hexane',
     'Benzin': 'Gasoline (Petrol)',
     'Methylbenzol': 'Toluene',
+    # Source rows that are different substances, or that the source rates
+    # differently, must not share one English name: the lookup and compare
+    # tools would show two identical names with different grades.
+    'Fett, mineralisch': 'Mineral Grease',
+    'Fett, pflanzlich': 'Vegetable Fat',
+    'Fett, tierisch': 'Animal Fat',
+    'Kohlendioxid, feucht': 'Carbon Dioxide, Wet',
+    'Kohlendioxid, trocken': 'Carbon Dioxide, Dry',
+    'Mineralwasser': 'Mineral Water',
+    'Chlorkalk': 'Bleaching Powder (Chlorinated Lime)',
+    'Fichtennadelöl': 'Spruce Needle Oil',
+    'Weingeist': 'Spirit of Wine (Ethanol)',
+    'Phosphorsäurechlorid': 'Phosphoric Acid Chloride (Phosphoryl Chloride)',
 }
 
 
