@@ -15,9 +15,10 @@ Output, for every language
     chemicals/[<lang>/]<slug>/<material>/index.html   one page per material
 
 The chemical page carries the whole data set for that chemical: every
-concentration the source lists, all 24 materials, both temperatures. Pair
-pages with substantial content (multiple concentrations, full temperature
-data, or corrections) are indexed.  Thin pair pages (single estimated rating,
+concentration the source lists, all 24 materials, both temperatures. No pair
+page is offered to Google (see HIDE_FROM_GOOGLE). Pair pages with substantial
+content (multiple concentrations, full temperature data, or corrections) stay
+in the sitemap for Bing.  Thin pair pages (single estimated rating,
 no corrections) get a googlebot-only noindex so they stay visible to Bing,
 DuckDuckGo and Yahoo while being excluded from Google's index.
 
@@ -50,6 +51,13 @@ CONTENT_UPDATED = '2026-10-08'
 # it visible to Bing, DuckDuckGo, Yahoo and other engines (which deliver
 # most of this site's search traffic).
 NOINDEX_GOOGLEBOT = '<meta name="googlebot" content="noindex">'
+
+# The same block for pages that are good enough to list, but that Google is not
+# offered (every pair and comparison page, since 29 December 2026). The marker
+# tells build_sitemap.py to keep them in sitemap.xml, which Bing and IndexNow
+# read. Set HIDE_FROM_GOOGLE to False and rebuild to offer them to Google again.
+HIDE_FROM_GOOGLE = True
+HIDDEN_LISTED = '<meta name="googlebot" content="noindex" data-sitemap="keep">'
 
 # Full noindex for ALL engines (redirect stubs, truly empty pages).
 NOINDEX = '<meta name="robots" content="noindex,follow">'
@@ -913,7 +921,7 @@ def pair_page(lang, slug, page, chem, mat, chrome):
     elif is_thin_pair(chem, mat):
         robots = NOINDEX_GOOGLEBOT        # thin content → noindex for Google
     else:
-        robots = ''                       # substantial content → fully indexed
+        robots = HIDDEN_LISTED if HIDE_FROM_GOOGLE else ''   # substantial content
     crumbs = [(t('home', lang), home_url(lang)), (t('chemicals', lang), chem_base(lang)),
               (name, chem_url(lang, slug)), (mname, pair_url(lang, slug, mat))]
     pair_ld = [breadcrumb_ld(crumbs), {

@@ -23,8 +23,8 @@ import sys
 import class_stats as cs
 import diagrams
 import resistance_data as rd
-from build_chemical_pages import (ROOT, SITE, breadcrumb_ld, esc, grade_span, head, home_url,
-                                  legend, material_url, variant_label, write)
+from build_chemical_pages import (HIDDEN_LISTED, HIDE_FROM_GOOGLE, ROOT, SITE, breadcrumb_ld,
+                                  esc, grade_span, head, home_url, legend, material_url, variant_label, write)
 from meta_text import fit
 from page_i18n import ahrefs_title, conc_label, material_full, material_name, material_note, t
 from redirect_stub import stub
@@ -350,7 +350,7 @@ def page(pair, lang, header, footer, links, trans):
                            for q, a in faq_items],
         })
     diagrams.reset_ids()
-    out = [head(lang, title, desc, url, '', alternates, ld), header]
+    out = [head(lang, title, desc, url, HIDDEN_LISTED if HIDE_FROM_GOOGLE else '', alternates, ld), header]
     out.append('''
     <section class="bg-gradient-to-b from-emerald-50 to-white px-4 py-8">
         <div class="max-w-4xl mx-auto">
