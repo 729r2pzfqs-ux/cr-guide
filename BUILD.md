@@ -66,16 +66,21 @@ and are skipped by `build_chart_tables.py` and left alone by
 |---|---|---|
 | Chemical pages en, de, es (283 each) | indexable | yes |
 | Material pages en, de, es | indexable | yes |
-| Charts, compare, tools en, de, es | indexable | yes |
-| Pair pages en, de, es with a rating | `googlebot: noindex,follow` | no |
-| Pair pages without a rating | `robots: noindex,follow` | no |
+| Charts, compare index, tools en, de, es | indexable | yes |
+| Comparison pages en, de, es (276 each) | `googlebot: noindex`, other engines index | yes, for Bing |
+| Pair pages en, de, es with substantial data | `googlebot: noindex`, other engines index | yes, for Bing |
+| Thin pair pages, or without a rating | `googlebot: noindex` | no |
 | Everything fr, pt, zh | `robots: noindex,follow`, no hreflang pointing at it | no |
 | Legacy/redirect URLs | 301 from the Cloudflare Worker, no HTML on disk | no |
 
 French was taken out of the index on 2026-09-28 (`noindex_french.py`), so only
 English, German and Spanish are indexed.
 
-The pair-page policy is one constant, `PAIR_ROBOTS` in `build_chemical_pages.py`.
+Pair and comparison pages were hidden from Google on 2026-12-29, after the fall
+in Google's June 2026 spam update. The switch is one constant,
+`HIDE_FROM_GOOGLE` in `build_chemical_pages.py`: set it to `False` and rebuild
+to offer them again. Search Console lists them as "Excluded by noindex", as
+intended, and Bing keeps them.
 
 ## Adding a chemical page
 

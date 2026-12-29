@@ -5,7 +5,9 @@
     python3 build_sitemap.py --check    # report only
 
 A page is listed when it is a real page (not a redirect stub), carries no
-noindex for robots or googlebot, and its canonical points at itself. That
+noindex for robots or googlebot, and its canonical points at itself. Pages
+hidden from Google only but marked data-sitemap="keep" are listed too, because
+Bing and IndexNow read this file. That
 makes the sitemap a consequence of the pages instead of a list kept by hand.
 lastmod is kept for a URL whose file did not change in the working tree and
 set to today for one that did.
@@ -68,7 +70,7 @@ def main():
                 head = f.read(12000)
             if 'http-equiv="refresh"' in head:
                 continue
-            if re.search(r'<meta[^>]+name=["\'](?:robots|googlebot)["\'][^>]*content=["\'][^"\']*noindex', head, re.I):
+            if 'data-sitemap="keep"' not in head and re.search(r'<meta[^>]+name=["\'](?:robots|googlebot)["\'][^>]*content=["\'][^"\']*noindex', head, re.I):
                 continue
             url = url_of(rel)
             m = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', head, re.I)
